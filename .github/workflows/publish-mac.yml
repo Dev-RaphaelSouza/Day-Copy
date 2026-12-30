@@ -10,21 +10,21 @@ permissions:
   actions: read
 jobs:
   mac:
-    if: github.repository == 'Dev-RaphaelSouza/Day-Copy' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.id == 52862026146)
+    if: github.repository == 'Dev-RaphaelSouza/Day-Copy' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.id == 52863948093)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      BUILD_ID: '52862026146'
-      SOURCE_SHA: e2bb94ce60c698e8ceaf7dadc4863913729164f4
+      BUILD_ID: '52863948093'
+      SOURCE_SHA: a50566590bb64cab2d53a4b769853b1a8bb104fb
     steps:
       - name: Anexar somente imagens da compilação verificada
         shell: bash
         run: |
           set -euo pipefail
           [[ "$(gh api "repos/$GH_REPO/actions/runs/$BUILD_ID" --jq '.head_sha')" == "$SOURCE_SHA" ]]
-          [[ "$(gh api "repos/$GH_REPO/git/ref/tags/v2.2.0" --jq '.object.sha')" == "$SOURCE_SHA" ]]
+          [[ "$(gh api "repos/$GH_REPO/git/ref/tags/v2.2.0" --jq '.object.sha')" == "e2bb94ce60c698e8ceaf7dadc4863913729164f4" ]]
           gh release view v2.2.0
           for pair in macos-15:arm64 macos-15-intel:x86_64; do
             runner=${pair%:*}
