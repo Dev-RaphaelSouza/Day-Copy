@@ -69,7 +69,7 @@ if MAC:
     run("codesign", "--force", "--deep", "--sign", "-", "--timestamp=none", bundle)
     run("codesign", "--verify", "--deep", "--strict", bundle)
     binary = bundle / "Contents/MacOS/DayCopy"
-    run("lipo", "-verify_arch", platform.machine(), binary)
+    run("lipo", binary, "-verify_arch", platform.machine())
     run(binary, "--teste")
     dmg = out / f"DayCopy-macOS-{platform.machine()}.dmg"
     with tempfile.TemporaryDirectory() as folder:
