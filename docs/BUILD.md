@@ -4,6 +4,18 @@ Use Python 3.14 de 64 bits em um ambiente virtual. A instalação das dependênc
 
 ## macOS 14 ou posterior
 
+### Compilação assistida
+
+Baixe [DayCopy-macOS-fonte.zip](https://github.com/Dev-RaphaelSouza/Day-Copy/releases/download/v2.2.0/DayCopy-macOS-fonte.zip) e extraia o conteúdo. Este arquivo é um kit de desenvolvimento. Para usá-lo, é preciso ter Python 3.14, as ferramentas de linha de comando da Apple e acesso à internet durante a instalação. No Intel, o pacote cryptography requer Rust e OpenSSL para compilar. Se já usa o Homebrew, os pacotes necessários são rust e openssl@3.
+
+Abra um Terminal na pasta que contém requirements.txt e execute o comando abaixo.
+
+    python3.14 scripts/mac.py
+
+O script cria o ambiente local .venv, instala as dependências nele, roda os testes, gera o aplicativo e abre a pasta com o DMG. O processo não usa o diário pessoal.
+
+### Compilação manual
+
 Use uma instalação de Python compatível com o processador do Mac. Para obter o código sem Git, baixe o [ZIP do projeto](https://github.com/Dev-RaphaelSouza/Day-Copy/archive/refs/heads/main.zip), descompacte e abra o Terminal na pasta extraída. Para clonar, execute os dois primeiros comandos abaixo.
 
 ```bash

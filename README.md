@@ -22,7 +22,7 @@ O aplicativo funciona sem internet e sem cadastro. Baixe o pacote do seu sistema
 | macOS 14 ou posterior • Apple Silicon | [Ver arquivos da versão](https://github.com/Dev-RaphaelSouza/Day-Copy/releases/tag/v2.2.0) | Escolha o arquivo terminado em `arm64.dmg`. |
 | macOS 14 ou posterior • Intel | [Ver arquivos da versão](https://github.com/Dev-RaphaelSouza/Day-Copy/releases/tag/v2.2.0) | Escolha o arquivo terminado em `x86_64.dmg`. |
 
-**Mac** · No menu Apple, abra **Sobre Este Mac**. Se aparecer um chip Apple M, use Apple Silicon. Se aparecer um processador Intel, use Intel. Abra o DMG e arraste o DayCopy para Aplicativos. Os DMGs aparecem em *Assets* após a [compilação e os testes](https://github.com/Dev-RaphaelSouza/Day-Copy/actions/runs/52863948093). Se ainda não estiverem disponíveis, consulte o [guia de compilação local](docs/BUILD.md).
+**Mac** · No menu Apple, abra **Sobre Este Mac**. Se aparecer um chip Apple M, use Apple Silicon. Se aparecer um processador Intel, use Intel. Abra o DMG e arraste o DayCopy para Aplicativos. Os DMGs aparecem em *Assets* após a [compilação e os testes](https://github.com/Dev-RaphaelSouza/Day-Copy/actions/runs/52863948093). Para gerar o aplicativo no próprio Mac, use o [kit de código-fonte para Mac](https://github.com/Dev-RaphaelSouza/Day-Copy/releases/download/v2.2.0/DayCopy-macOS-fonte.zip) e o [guia de compilação local](docs/BUILD.md).
 
 Os pacotes não têm certificado comercial de editor. As imagens para Mac usam assinatura local e não são notarizadas pela Apple. O sistema pode exibir um aviso ou impedir a abertura. Confira a origem do arquivo e o SHA-256 antes de executar. Os arquivos *Source code* são para desenvolvimento.
 
