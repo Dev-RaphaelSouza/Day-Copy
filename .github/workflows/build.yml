@@ -1,0 +1,33 @@
+name: Build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/**', 'scripts/build.py', 'requirements.txt', '.github/workflows/build.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel, windows-2025]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DayCopy-${{ matrix.runner }}
+          path: dist/release/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
